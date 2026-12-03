@@ -71,6 +71,14 @@ function createGeminiService(options = {}) {
       const status = error?.status || error?.statusCode;
       const rawMessage = typeof error?.message === 'string' ? error.message : '';
 
+      if (/free tier is not available|billing/i.test(rawMessage)) {
+        throw new AppError(
+          'Gemini API free tier is not available for this Google Cloud project. Create a key in a free-tier Google AI Studio project or enable billing at https://aistudio.google.com/billing.',
+          403,
+          'AI_BILLING_REQUIRED'
+        );
+      }
+
       if (status === 401 || status === 403 || /api key/i.test(rawMessage)) {
         throw new AppError(
           'Gemini API authentication failed. Please verify the server GEMINI_API_KEY.',

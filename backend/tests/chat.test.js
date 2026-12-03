@@ -113,4 +113,25 @@ describe('Backend API tests', () => {
     assert.equal(third.body.success, false);
     assert.equal(third.body.error.code, 'RATE_LIMIT_EXCEEDED');
   });
+
+  it('POST /api/ai/chat surfaces clear 403 error when project requires Gemini billing', async () => {
+    const { app } = createMockApp({
+      mockClient: {
+        models: {
+          async generateContent() {
+            const err = new Error(
+              'The Gemini API free tier is not available for this project. Please set up billing.'
+            );
+            err.status = 403;
+            throw err;
+          },
+        },
+      },
+    });
+
+    const res = await request(app).post('/api/ai/chat').send({ message: 'Hello' });
+    assert.equal(res.statusCode, 403);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'AI_BILLING_REQUIRED');
+  });
 });
