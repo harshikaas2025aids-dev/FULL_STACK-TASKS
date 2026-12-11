@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Vite build output and cache
+dist/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs and test coverage
+*.log
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db

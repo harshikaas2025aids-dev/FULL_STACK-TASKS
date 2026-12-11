@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #F4F6FA;
+    color: #243447;
+  }
+}
+
+@layer components {
+  .pw-card {
+    @apply bg-white border border-slate-200/90 rounded-xl shadow-card;
+  }
+  .pw-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#203E63] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#315B88] focus:outline-none focus:ring-2 focus:ring-[#315B88]/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .pw-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-[#243447] transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .pw-input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#243447] placeholder:text-slate-400 transition focus:border-[#315B88] focus:outline-none focus:ring-2 focus:ring-[#315B88]/20;
+  }
+}
