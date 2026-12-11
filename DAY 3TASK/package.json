@@ -1,0 +1,11 @@
+{
+  "name": "day-2-assignment",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix taskflow run dev",
+    "build": "npm --prefix taskflow run build",
+    "lint": "npm --prefix taskflow run lint",
+    "preview": "npm --prefix taskflow run preview"
+  }
+}
+

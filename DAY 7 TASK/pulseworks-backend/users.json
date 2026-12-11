@@ -1,0 +1,10 @@
+[
+  {
+    "_id": "ec92fd27-4f6e-4637-9756-38746925fdec",
+    "name": "Demo Student",
+    "email": "demo.student@pulseworks.dev",
+    "age": 20,
+    "role": "student",
+    "createdAt": "2026-11-30T10:26:45.133Z"
+  }
+]
